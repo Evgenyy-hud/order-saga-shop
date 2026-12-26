@@ -8,7 +8,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.UUID;
-
+//хранится информация о заказах
 @Component
 public class OrderStore {
 
@@ -17,7 +17,7 @@ public class OrderStore {
     public OrderStore(OrderRepository repository) {
         this.repository = repository;
     }
-
+    //создаем новую запись заказа
     public Order create(String productId, int quantity, int amountRub) {
         String id = UUID.randomUUID().toString();
         return repository.save(new Order(id, productId, quantity, amountRub));
@@ -26,12 +26,12 @@ public class OrderStore {
     public void save(Order order) {
         repository.save(order);
     }
-
+    //Возвращаем по id
     public Order get(String id) {
         return repository.findById(id).orElseThrow(() ->
                 new ResponseStatusException(HttpStatus.NOT_FOUND, "Заказ не найден: " + id));
     }
-
+    //Возвращаем все записи
     public List<Order> all() {
         return repository.findAll();
     }

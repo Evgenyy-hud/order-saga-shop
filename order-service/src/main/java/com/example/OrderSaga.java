@@ -11,7 +11,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
-// дирижёр саги: записываем в Store и отправляем в другие сервисы команды
+// дирижёр саги
 @Service
 public class OrderSaga {
 
@@ -73,11 +73,7 @@ public class OrderSaga {
         return order;
     }
 
-    /**
-     * Компенсация: отменить уже сделанный шаг «списать деньги».
-     * Если и возврат не удался, это нельзя спрятать. Статус COMPENSATION_FAILED
-     * говорит человеку: деньги списаны, товар не выдан, автоматический возврат сломался.
-     */
+
     private void compensate(Order order, String paymentId) {
         try {
             payment.refund(paymentId);
@@ -93,7 +89,7 @@ public class OrderSaga {
         orders.save(order);
     }
 
-    /** Из текста ошибки Spring достаём поле message. Если его нет, оставляем код ответа. */
+
     private static String shortError(RestClientResponseException ex) {
         String body = ex.getResponseBodyAsString();
         String marker = "\"message\":\"";

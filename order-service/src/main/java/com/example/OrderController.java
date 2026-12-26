@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
-
+// Сюда изночально попадает сам заказ из шлюза
 @RestController
 @RequestMapping("/api/orders")
 public class OrderController {
@@ -33,8 +33,7 @@ public class OrderController {
 
     /**
      * Ответ приходит уже с конечным статусом: дирижёр дожидается оплаты и склада
-     * внутри этого запроса. В хореографии (пример 03) так не будет.
-     */
+    */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Order place(@RequestBody CreateOrderRequest request) {

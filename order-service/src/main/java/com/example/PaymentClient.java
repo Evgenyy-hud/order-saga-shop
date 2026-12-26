@@ -4,10 +4,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
-/**
- * Вызовы сервиса оплаты. Здесь нет решения «что делать дальше» —
- * только отправить запрос и вернуть ответ. Решает OrderSaga.
- */
+//отправляем данные в сервис списания
 @Component
 public class PaymentClient {
 
@@ -16,7 +13,7 @@ public class PaymentClient {
     public PaymentClient(RestClient.Builder builder, @Value("${payment.url}") String paymentUrl) {
         this.restClient = builder.baseUrl(paymentUrl).build();
     }
-
+//списание денег
     public Payment charge(String orderId, String productId, int amountRub) {
         return restClient.post()
                 .uri("/api/payments")
@@ -24,7 +21,7 @@ public class PaymentClient {
                 .retrieve()
                 .body(Payment.class);
     }
-
+//оплата не прошла
     public Payment refund(String paymentId) {
         return restClient.post()
                 .uri("/api/payments/{id}/refund", paymentId)
