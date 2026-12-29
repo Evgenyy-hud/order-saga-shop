@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: payment-service
+  config:
+    import: "optional:file:../../.env[.properties]"
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/payments_db}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+
+server:
+  port: 8081
